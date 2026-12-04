@@ -34,9 +34,19 @@ body {
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+
     color: #F5E6C8;
     font-size: 1.8rem;
     font-weight: bold;
+}
+
+.logo-img {
+    height: 56px;
+    width: auto;
 }
 
 .nav-links {
@@ -193,7 +203,12 @@ footer {
         gap: 10px;
     }
 
-    .nav-links {
+    .logo-img {
+    height: 56px;
+    width: auto;
+}
+
+.nav-links {
         flex-wrap: wrap;
         justify-content: center;
     }
