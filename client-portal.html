@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Portal | Matt's Maps</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #login { max-width: 420px; margin: 0 auto; text-align: left; }
+        #login label { display: block; margin: 14px 0 6px; font-weight: bold; color: #6B3F26; }
+        #login input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border: 1px solid #b9a98f; border-radius: 6px; background: #fffaf0; }
+        #login button { margin-top: 20px; width: 100%; border: 0; cursor: pointer; font-size: 16px; }
+        #msg { margin-top: 14px; min-height: 22px; color: #9b1c1c; text-align: center; }
+        #viewer { display: none; width: 100%; height: calc(100vh - 90px); border: 0; background: #fff; }
+        body.unlocked section { display: none; }
+        body.unlocked #viewer { display: block; }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo"><img src="Mattsmaps.png?v=2" alt="Matt's Maps" class="logo-img"><span>Mapping and Geospatial Solutions</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="client-portal.html">Client Portal</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="portal">
+        <h2>Client Portal</h2>
+        <p>Private project deliverables. Enter the project ID and password I sent you.</p>
+
+        <form id="login" autocomplete="off">
+            <label for="pid">Project ID</label>
+            <input id="pid" type="text" required autocapitalize="none" spellcheck="false">
+            <label for="pw">Password</label>
+            <input id="pw" type="password" required>
+            <button class="btn" type="submit">View Project</button>
+            <div id="msg" role="alert"></div>
+        </form>
+    </section>
+
+    <iframe id="viewer" sandbox="allow-scripts allow-popups allow-downloads" title="Client project"></iframe>
+
+    <script>
+        const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+        async function decrypt(pkg, password) {
+            const enc = new TextEncoder();
+            const base = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+            const key = await crypto.subtle.deriveKey(
+                { name: 'PBKDF2', salt: b64(pkg.salt), iterations: pkg.iter, hash: 'SHA-256' },
+                base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+            const buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(pkg.iv) }, key, b64(pkg.data));
+            return new TextDecoder().decode(buf);
+        }
+
+        document.getElementById('login').addEventListener('submit', async e => {
+            e.preventDefault();
+            const msg = document.getElementById('msg');
+            const id = document.getElementById('pid').value.trim().toLowerCase();
+            const pw = document.getElementById('pw').value;
+            msg.textContent = 'Unlocking...';
+            try {
+                if (!/^[a-z0-9_-]+$/.test(id)) throw new Error('bad id');
+                const res = await fetch('projects/' + id + '.json', { cache: 'no-store' });
+                if (!res.ok) throw new Error('not found');
+                const html = await decrypt(await res.json(), pw);
+                const v = document.getElementById('viewer');
+                v.srcdoc = html;
+                document.body.classList.add('unlocked');
+                document.getElementById('pw').value = '';
+            } catch (err) {
+                msg.textContent = 'Incorrect project ID or password.';
+            }
+        });
+    </script>
+
+</body>
+
+</html>
