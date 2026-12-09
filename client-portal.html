@@ -76,7 +76,7 @@
                 if (!res.ok) throw new Error('not found');
                 const html = await decrypt(await res.json(), pw);
                 const v = document.getElementById('viewer');
-                v.srcdoc = html;
+                if (html.startsWith('url:')) { v.removeAttribute('srcdoc'); v.src = html.slice(4).trim(); } else { v.srcdoc = html; }
                 document.body.classList.add('unlocked');
                 document.getElementById('pw').value = '';
             } catch (err) {
