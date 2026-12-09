@@ -258,7 +258,7 @@ footer {
     min-height: 90vh;
 }
 
-.story-row:nth-of-type(3) {
+.story-row:nth-of-type(4) {
     grid-template-columns: 1fr 1fr;
 }
 
@@ -302,7 +302,7 @@ footer {
 
 @media (max-width: 768px) {
     .story-row,
-    .story-row:nth-of-type(3) {
+    .story-row:nth-of-type(4) {
         grid-template-columns: 1fr;
         gap: 24px;
         padding: 30px 18px;
@@ -337,3 +337,4 @@ footer {
     .story-row:nth-of-type(2) .story-text p { margin-bottom: 16px; }
     .story-row:nth-of-type(2) .story-text .btn { margin-bottom: 0; }
 }
+.story-media iframe{width:100%;height:70vh;min-height:420px;border:0;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.3);display:block}
