@@ -255,7 +255,7 @@ footer {
     max-width: 1300px;
     margin: 0 auto;
     padding: 50px 40px;
-    min-height: 90vh;
+    min-height: 0;
 }
 
 .story-row:nth-of-type(4) {
@@ -321,15 +321,15 @@ footer {
 }
 
 .story-row:nth-of-type(2) .story-text {
-    padding: 25vh 0 40vh;
+    padding: 0;
 }
 
 .story-row:nth-of-type(2) .story-text p {
-    margin-bottom: 30vh;
+    margin-bottom: 16px;
 }
 
 .story-row:nth-of-type(2) .story-text .btn {
-    margin-bottom: 20vh;
+    margin-bottom: 0;
 }
 
 @media (max-width: 768px) {
