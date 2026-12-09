@@ -12,7 +12,7 @@
         #login input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border: 1px solid #b9a98f; border-radius: 6px; background: #fffaf0; }
         #login button { margin-top: 20px; width: 100%; border: 0; cursor: pointer; font-size: 16px; }
         #msg { margin-top: 14px; min-height: 22px; color: #9b1c1c; text-align: center; }
-        #viewer { display: none; width: 100%; height: calc(100vh - 90px); border: 0; background: #fff; }
+        #viewer { display: none; width: 100%; height: calc(100vh - var(--hdr, 90px)); height: calc(100dvh - var(--hdr, 90px)); border: 0; background: #fff; }
         body.unlocked section { display: none; }
         body.unlocked #viewer { display: block; }
     </style>
@@ -78,6 +78,8 @@
                 const v = document.getElementById('viewer');
                 if (html.startsWith('url:')) { v.removeAttribute('srcdoc'); v.src = html.slice(4).trim(); } else { v.srcdoc = html; }
                 document.body.classList.add('unlocked');
+                const fit = () => document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px');
+                fit(); window.addEventListener('resize', fit);
                 document.getElementById('pw').value = '';
             } catch (err) {
                 msg.textContent = 'Incorrect project ID or password.';
