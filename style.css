@@ -311,3 +311,29 @@ footer {
     .story-sticky { position: static; }
     .story-intro h1 { font-size: 1.9rem; }
 }
+.story-row:nth-of-type(2) {
+    align-items: start;
+    min-height: 0;
+}
+
+.story-row:nth-of-type(2) .story-sticky {
+    top: 100px;
+}
+
+.story-row:nth-of-type(2) .story-text {
+    padding: 25vh 0 40vh;
+}
+
+.story-row:nth-of-type(2) .story-text p {
+    margin-bottom: 30vh;
+}
+
+.story-row:nth-of-type(2) .story-text .btn {
+    margin-bottom: 20vh;
+}
+
+@media (max-width: 768px) {
+    .story-row:nth-of-type(2) .story-text { padding: 0; }
+    .story-row:nth-of-type(2) .story-text p { margin-bottom: 16px; }
+    .story-row:nth-of-type(2) .story-text .btn { margin-bottom: 0; }
+}
