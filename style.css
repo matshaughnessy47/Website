@@ -342,3 +342,44 @@ footer {
 .story-row:nth-of-type(3) {
     grid-template-columns: 1fr 1.3fr;
 }
+
+
+/* ---------- PHONE ---------- */
+
+html { -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+
+.card-container { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+
+@media (max-width: 640px) {
+    section { padding: 40px 5%; }
+
+    .navbar { padding: 8px 12px; gap: 6px; }
+    .logo { gap: 10px; font-size: 1.05rem; }
+    .logo-img { height: 40px; }
+    .nav-links {
+        width: 100%;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 18px;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { display: inline-block; padding: 8px 0; font-size: 0.95rem; }
+
+    .story-intro { padding: 24px 16px 4px; }
+    .hero-logo { width: 140px; }
+    .story-text h2 { font-size: 1.5rem; }
+    .story-text p { font-size: 1.02rem; }
+    .story-row,
+    .story-row:nth-of-type(3),
+    .story-row:nth-of-type(4) { grid-template-columns: 1fr; padding: 24px 16px; gap: 18px; }
+    .story-media iframe { height: 60vh; min-height: 360px; }
+    .btn { padding: 12px 20px; margin-bottom: 8px; }
+
+    .hero h1 { font-size: 1.8rem; }
+    #login input, #login button { min-height: 46px; }
+}
