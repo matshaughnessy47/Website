@@ -400,3 +400,14 @@ a,button,.btn,[role=button],select,summary{cursor:url("data:image/svg+xml,<svg x
 .car-track figure{flex:0 0 min(300px,75%);margin:0;scroll-snap-align:center}
 .car-track figure img{width:100%;flex:none}
 .car-track figcaption{margin-top:8px;font-weight:600;color:#6B3E26}
+
+/* ---------- UNDER CONSTRUCTION SIGN ---------- */
+.uc-section{display:flex;justify-content:center;padding:60px 5%}
+.uc-sign{position:relative;background:#f7b500;color:#111;border:6px solid #111;border-radius:14px;box-shadow:0 0 0 6px #f7b500,0 8px 24px rgba(0,0,0,.35);padding:34px 40px;max-width:560px;width:100%;text-align:center;
+ background-image:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(0,0,0,.08) 22px 44px)}
+.uc-sign::before,.uc-sign::after{content:"";position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#111;transform:translateY(-50%)}
+.uc-sign::before{left:12px}.uc-sign::after{right:12px}
+.uc-symbol{font-size:3rem;line-height:1}
+.uc-sign h2{margin:10px 0;color:#111;text-transform:uppercase;letter-spacing:.1em;font-size:2rem}
+.uc-sign p{margin:0;font-weight:700;color:#111}
+@media (max-width:640px){.uc-sign{padding:26px 22px}.uc-sign h2{font-size:1.5rem}}
