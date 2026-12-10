@@ -29,6 +29,23 @@
 
         <h2>About Matt</h2>
 
+        <div class="family">
+            <h3>The Matt's Maps Family</h3>
+            <div class="car-wrap">
+                <button class="car-btn" aria-label="Previous" onclick="carMove(-1)">&#10094;</button>
+                <div class="car-track" id="carTrack">
+                    <img src="family1.jpg" alt="Two black rabbits on a little couch" loading="lazy">
+                    <img src="family2.jpg" alt="Baby rabbit held in front of the mountains" loading="lazy">
+                    <img src="family3.jpg" alt="Three rabbits snuggled in a basket" loading="lazy">
+                    <img src="family4.jpg" alt="Two lop-eared rabbits resting together" loading="lazy">
+                </div>
+                <button class="car-btn" aria-label="Next" onclick="carMove(1)">&#10095;</button>
+            </div>
+        </div>
+        <script>
+            function carMove(d) { var t = document.getElementById('carTrack'); t.scrollBy({ left: d * (t.clientWidth * 0.8), behavior: 'smooth' }); }
+        </script>
+
         <div style="max-width: 800px; margin: 0 auto;">
 
             <p style="font-size: 1.15rem; margin-bottom: 20px;">

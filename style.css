@@ -386,3 +386,14 @@ img { max-width: 100%; }
 /* ---------- NORTH ARROW CURSOR ---------- */
 html,body{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16 2 L25 28 L16 22 L7 28 Z' fill='white' stroke='%231b2a3a' stroke-width='2' stroke-linejoin='round'/><path d='M16 2 L16 22 L7 28 Z' fill='%231b2a3a'/></svg>") 16 2,auto}
 a,button,.btn,[role=button],select,summary{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16 2 L25 28 L16 22 L7 28 Z' fill='white' stroke='%231b2a3a' stroke-width='2' stroke-linejoin='round'/><path d='M16 2 L16 22 L7 28 Z' fill='%231b2a3a'/></svg>") 16 2,pointer}
+
+/* ---------- FAMILY CAROUSEL ---------- */
+.family{max-width:900px;margin:0 auto 40px;text-align:center}
+.family h3{margin-bottom:16px;font-size:1.6rem}
+.car-wrap{display:flex;align-items:center;gap:10px}
+.car-track{flex:1;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px}
+.car-track::-webkit-scrollbar{display:none}
+.car-track img{flex:0 0 min(300px,75%);height:400px;object-fit:cover;border-radius:10px;scroll-snap-align:center}
+.car-btn{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:none;background:#1b2a3a;color:#fff;font-size:1.1rem;cursor:pointer}
+.car-btn:hover{background:#2f4a66}
+@media (max-width:640px){.car-track img{height:320px}.car-btn{width:34px;height:34px}}
