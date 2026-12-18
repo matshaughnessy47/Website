@@ -16,7 +16,7 @@
         .mb-panel h3 { margin: 16px 0 8px; color: #6B3E26; font-size: 1.05rem; }
         .mb-panel h3:first-child { margin-top: 0; }
         .mb-panel label { display: block; font-weight: 600; margin: 10px 0 4px; font-size: .9rem; }
-        .mb-panel input[type=text], .mb-panel input[type=email], .mb-panel input[type=tel], .mb-panel select, .mb-panel textarea {
+        .mb-panel input[type=text], .mb-panel input[type=email], .mb-panel input[type=tel], .mb-panel input[type=date], .mb-panel select, .mb-panel textarea {
             width: 100%; padding: 9px 10px; border: 1px solid #b9a27a; border-radius: 6px; font: inherit; background: #fffaf0; box-sizing: border-box;
         }
         .mb-row { display: flex; gap: 8px; }
@@ -57,7 +57,6 @@
         .mb-hp { position: absolute; left: -9999px; }
         @media (max-width: 900px) { .mb-grid { grid-template-columns: 1fr; } .mb-title { font-size: 1.3rem; } }
     </style>
-    <style>.ctabs{display:flex;justify-content:center;gap:10px;padding:22px 5% 0}.ctabs button{background:#f5e6c8;color:#6B3E26;border:2px solid #6B3E26;border-radius:24px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}.ctabs button.on{background:#6B3E26;color:#fff}</style>
 </head>
 
 <body>
@@ -77,9 +76,8 @@
         </nav>
     </header>
 
-    <div class="ctabs"><button type="button" id="tabIntake" class="on">Project Intake Form</button><button type="button" id="tabBuilder">Design a Custom Map</button></div>
-    <section class="mb" id="builderPanel" hidden>
-        <h2 style="text-align:center;color:#6B3E26;margin-bottom:8px">Design Your Custom Map</h2>
+        <section class="mb" id="builderPanel">
+        <h2 style="text-align:center;color:#6B3E26;margin-bottom:8px">Contact &amp; Custom Map Requests</h2>
         <p class="lead">Search for a place, pick a style and color palette, frame the area you want, and send it to me as a custom map request. This preview is a starting point &mdash; I'll hand-craft the final map and follow up with options and pricing.</p>
 
         <div class="mb-grid">
@@ -117,7 +115,7 @@
                 <label for="mbTitleIn">Map title</label>
                 <input type="text" id="mbTitleIn" placeholder="e.g. A Map of Yellowstone Lake" maxlength="60">
 
-                <h3>5. Send me your request</h3>
+                <h3>5. About you &amp; your project</h3>
                 <form id="mbForm" autocomplete="on">
                     <label for="mbName">Your name *</label>
                     <input type="text" id="mbName" name="clientName" required>
@@ -125,15 +123,27 @@
                     <input type="email" id="mbEmail" name="email" required>
                     <label for="mbPhone">Phone *</label>
                     <input type="tel" id="mbPhone" name="phone" required>
-                    <label for="mbNotes">Anything else? (optional)</label>
+                    <label for="mbOrg">Organization / Agency</label>
+                    <input type="text" id="mbOrg" name="organization">
+                    <label for="mbType">Project type *</label>
+                    <select id="mbType" required><option value="">Select project type</option><option selected>Custom Cartography</option><option>GIS Analysis</option><option>StoryMap</option><option>Interactive Web Map</option><option>Dashboard Development</option><option>Remote Sensing Analysis</option><option>Habitat Mapping</option><option>Fisheries Analysis</option><option>Spatial Data Processing</option><option>Other</option></select>
+                    <label for="mbAes">Desired aesthetic *</label>
+                    <select id="mbAes" required><option value="">Select desired aesthetic</option><option>Vintage Cartographic</option><option>National Park Style</option><option>Modern GIS</option><option>Scientific Publication</option><option>USGS Topographic</option><option>Field Atlas / Survey Style</option><option>Minimalist</option><option>Custom</option></select>
+                    <label for="mbDel">Primary deliverable *</label>
+                    <select id="mbDel" required><option value="">Select deliverable</option><option>PDF Map</option><option selected>Print-Ready Poster</option><option>StoryMap</option><option>Interactive Web Map</option><option>Dashboard</option><option>GIS Data Package</option><option>Technical Report</option></select>
+                    <label for="mbDate">Desired delivery date</label>
+                    <input type="date" id="mbDate">
+                    <label for="mbBudget">Project budget *</label>
+                    <select id="mbBudget" required><option value="">Select budget range</option><option>Under $250</option><option>$250 - $500</option><option>$500 - $1,000</option><option>$1,000 - $2,500</option><option>$2,500 - $5,000</option><option>$5,000+</option></select>
+                    <label for="mbNotes">Additional notes</label>
                     <textarea id="mbNotes" rows="3" placeholder="Landmarks to highlight, labels, gift for someone, deadline..."></textarea>
                     <input class="mb-hp" type="text" id="mbHp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                    <p style="margin-top:14px"><button type="submit" id="mbSend">Submit map request</button></p>
+                    <p style="margin-top:14px"><button type="submit" id="mbSend">Submit request</button></p>
                     <div class="mb-status" id="mbStatus" role="status"></div>
                 </form>
             </div>
 
-            <div class="mb-stage">
+            <div class="mb-stage" style="position:sticky;top:12px">
                 <div class="mb-frame">
                     <div class="mb-title" id="mbTitle"></div>
                     <div style="position:relative"><div id="mbMap"></div><div id="mbTint"></div></div>
@@ -143,8 +153,10 @@
         </div>
     </section>
 
-    <iframe id="intakeFrame" src="https://matshaughnessy47.github.io/MattsMaps/" title="Matt's Maps contact and project intake" style="display:block;width:100%;height:calc(100vh - 90px);min-height:700px;border:0;"></iframe>
-
+        <footer>
+        <p>&copy; 2026 Matt's Maps. All Rights Reserved.</p>
+        <p>Contact me: <a href="mailto:matt@mattsmaps.org" style="color:inherit;font-weight:700">matt@mattsmaps.org</a></p>
+    </footer>
     <iframe name="mbSink" id="mbSink" style="display:none" title="submission"></iframe>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
@@ -281,15 +293,15 @@
                 ].join('\n');
                 var fields = {
                     clientName: document.getElementById('mbName').value,
-                    organization: '',
+                    organization: document.getElementById('mbOrg').value,
                     email: document.getElementById('mbEmail').value,
                     phone: document.getElementById('mbPhone').value,
                     location: (placeName || searchIn.value || c.lat.toFixed(4) + ', ' + c.lng.toFixed(4)),
-                    projectType: 'Custom Cartography',
-                    aesthetic: STYLES[styleSel.value].aesthetic,
-                    deliverables: 'Print-Ready Poster',
-                    deliveryDate: '',
-                    budget: 'Under $250',
+                    projectType: document.getElementById('mbType').value,
+                    aesthetic: document.getElementById('mbAes').value,
+                    deliverables: document.getElementById('mbDel').value,
+                    deliveryDate: document.getElementById('mbDate').value,
+                    budget: document.getElementById('mbBudget').value,
                     notes: summary
                 };
                 var f = document.createElement('form');
@@ -306,20 +318,6 @@
             });
 
             setStyle();
-        })();
-    </script>
-    <script>
-        (function () {
-            var ti = document.getElementById('tabIntake'), tb = document.getElementById('tabBuilder'),
-                fr = document.getElementById('intakeFrame'), bp = document.getElementById('builderPanel');
-            function show(b) {
-                bp.hidden = !b; fr.style.display = b ? 'none' : 'block';
-                tb.classList.toggle('on', b); ti.classList.toggle('on', !b);
-                if (b) setTimeout(function () { window.dispatchEvent(new Event('resize')); if (window.mbMap) window.mbMap.invalidateSize(); }, 50);
-            }
-            ti.onclick = function () { show(false); history.replaceState(null, '', '#intake'); };
-            tb.onclick = function () { show(true); history.replaceState(null, '', '#builder'); };
-            if (location.hash === '#builder') show(true);
         })();
     </script>
 </body>
