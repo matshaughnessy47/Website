@@ -411,6 +411,3 @@ a,button,.btn,[role=button],select,summary{cursor:url("data:image/svg+xml,<svg x
 .uc-sign h2{margin:10px 0;color:#111;text-transform:uppercase;letter-spacing:.1em;font-size:2rem}
 .uc-sign p{margin:0;font-weight:700;color:#111}
 @media (max-width:640px){.uc-sign{padding:26px 22px}.uc-sign h2{font-size:1.5rem}}
-.car-wrap{position:relative}
-.bunny{position:absolute;left:0;top:0;font-size:48px;line-height:1;pointer-events:none;z-index:5;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));will-change:transform}
-@media (max-width:640px){.bunny{font-size:38px}}
