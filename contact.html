@@ -135,14 +135,17 @@
         (function () {
             var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyKt3xWwFdV4825_E7PZ5RVoH6Ln67OarAoerk1touPtzESLAG3Pz_aqL2hfj-H2nw/exec';
             var OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-            var CARTO = OSM + ' &copy; <a href="https://carto.com/attributions">CARTO</a>';
+            var ESRI = 'Tiles &copy; Esri';
+            function esri(path, max, aes) { return { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/' + path + '/MapServer/tile/{z}/{y}/{x}', attr: ESRI, max: max, aesthetic: aes }; }
             var STYLES = {
                 'Street map (OpenStreetMap)': { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attr: OSM, max: 19, aesthetic: 'Modern GIS' },
-                'Clean light (CARTO Positron)': { url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', attr: CARTO, max: 19, aesthetic: 'Minimalist' },
-                'Soft color (CARTO Voyager)': { url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', attr: CARTO, max: 19, aesthetic: 'Modern GIS' },
-                'Dark (CARTO Dark Matter)': { url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', attr: CARTO, max: 19, aesthetic: 'Minimalist' },
-                'Topographic (OpenTopoMap)': { url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', attr: OSM + ', SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a>', max: 17, aesthetic: 'USGS Topographic' },
-                'Satellite (Esri imagery)': { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attr: 'Tiles &copy; Esri', max: 18, aesthetic: 'National Park Style' }
+                'Esri street map': esri('World_Street_Map', 19, 'Modern GIS'),
+                'Esri topographic': esri('World_Topo_Map', 19, 'USGS Topographic'),
+                'Satellite (Esri imagery)': esri('World_Imagery', 18, 'National Park Style'),
+                'National Geographic (Esri)': esri('NatGeo_World_Map', 16, 'National Park Style'),
+                'Light gray (Esri)': esri('Canvas/World_Light_Gray_Base', 16, 'Minimalist'),
+                'Dark gray (Esri)': esri('Canvas/World_Dark_Gray_Base', 16, 'Minimalist'),
+                'USGS topo': { url: 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}', attr: 'Tiles courtesy of the <a href="https://usgs.gov">USGS</a> National Map', max: 16, aesthetic: 'USGS Topographic' }
             };
             var PALETTES = [
                 ['natural', 'Natural', '#4f7f4a'], ['vintage', 'Vintage', '#a0703c'], ['ocean', 'Ocean', '#2c6fa5'],
