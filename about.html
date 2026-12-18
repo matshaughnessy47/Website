@@ -64,7 +64,19 @@
             </div>
         </div>
         <script>
-            function carMove(d) { var t = document.getElementById('carTrack'); t.scrollBy({ left: d * (t.clientWidth * 0.8), behavior: 'smooth' }); }
+            function carMove(d) { var t = document.getElementById('carTrack'); t.scrollBy({ left: d * t.clientWidth, behavior: 'smooth' }); }
+            (function () {
+                var lb = document.createElement('div'); lb.id = 'lb'; lb.innerHTML = '<img alt=""><p></p>';
+                document.body.appendChild(lb);
+                document.getElementById('carTrack').addEventListener('click', function (e) {
+                    var img = e.target.closest('img'); if (!img) return;
+                    lb.querySelector('img').src = img.src; lb.querySelector('img').alt = img.alt;
+                    lb.querySelector('p').textContent = img.parentNode.querySelector('figcaption').textContent;
+                    lb.classList.add('open');
+                });
+                lb.addEventListener('click', function () { lb.classList.remove('open'); });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+            })();
         </script>
             <h3 style="color: #6B3E26; margin: 30px 0 15px;">What I Do</h3>
 

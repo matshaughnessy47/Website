@@ -388,7 +388,7 @@ html,body{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'
 a,button,.btn,[role=button],select,summary{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16 2 L25 28 L16 22 L7 28 Z' fill='white' stroke='%231b2a3a' stroke-width='2' stroke-linejoin='round'/><path d='M16 2 L16 22 L7 28 Z' fill='%231b2a3a'/></svg>") 16 2,pointer}
 
 /* ---------- FAMILY CAROUSEL ---------- */
-.family{max-width:900px;margin:0 auto 40px;text-align:center}
+.family{max-width:1000px;margin:0 auto 40px;text-align:center}
 .family h3{margin-bottom:16px;font-size:1.6rem}
 .car-wrap{display:flex;align-items:center;gap:10px}
 .car-track{flex:1;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px}
@@ -396,9 +396,9 @@ a,button,.btn,[role=button],select,summary{cursor:url("data:image/svg+xml,<svg x
 .car-track img{flex:0 0 min(300px,75%);height:400px;object-fit:cover;border-radius:10px;scroll-snap-align:center}
 .car-btn{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:none;background:#1b2a3a;color:#fff;font-size:1.1rem;cursor:pointer}
 .car-btn:hover{background:#2f4a66}
-@media (max-width:640px){.car-track img{height:320px}.car-btn{width:34px;height:34px}}
-.car-track figure{flex:0 0 min(300px,75%);margin:0;scroll-snap-align:center}
-.car-track figure img{width:100%;flex:none}
+@media (max-width:640px){.car-track img,.car-track figure img{height:200px}.car-btn{width:34px;height:34px}}
+.car-track figure{flex:0 0 calc((100% - 14px) / 2);margin:0;scroll-snap-align:start}
+.car-track figure img{width:100%;height:340px;flex:none;cursor:zoom-in}
 .car-track figcaption{margin-top:8px;font-weight:600;color:#6B3E26}
 
 /* ---------- UNDER CONSTRUCTION SIGN ---------- */
@@ -411,3 +411,7 @@ a,button,.btn,[role=button],select,summary{cursor:url("data:image/svg+xml,<svg x
 .uc-sign h2{margin:10px 0;color:#111;text-transform:uppercase;letter-spacing:.1em;font-size:2rem}
 .uc-sign p{margin:0;font-weight:700;color:#111}
 @media (max-width:640px){.uc-sign{padding:26px 22px}.uc-sign h2{font-size:1.5rem}}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:2000;cursor:zoom-out;flex-direction:column;padding:20px}
+#lb.open{display:flex}
+#lb img{max-width:95vw;max-height:85vh;border-radius:6px;box-shadow:0 4px 24px rgba(0,0,0,.6)}
+#lb p{color:#fff;margin-top:12px;font-weight:600}
