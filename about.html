@@ -52,7 +52,7 @@
 
         <div class="family">
             <h3>The Matt's Maps Family</h3>
-            <div class="car-wrap">
+            <div class="car-wrap" id="carWrap">
                 <button class="car-btn" aria-label="Previous" onclick="carMove(-1)">&#10094;</button>
                 <div class="car-track" id="carTrack">
                     <figure><img src="family1.jpg" alt="Two black rabbits on a little couch" loading="lazy"><figcaption>Ash Sr. &amp; Ash Jr.</figcaption></figure>
@@ -66,7 +66,40 @@
         <script>
             function carMove(d) { var t = document.getElementById('carTrack'); t.scrollBy({ left: d * (t.clientWidth * 0.8), behavior: 'smooth' }); }
         </script>
-            <h3 style="color: #6B3E26; margin: 30px 0 15px;">What I Do</h3>
+        <script>
+            (function () {
+                var wrap = document.getElementById('carWrap'), track = document.getElementById('carTrack');
+                if (!wrap || !track || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                var imgs = track.querySelectorAll('img');
+                var bunny = document.createElement('div');
+                bunny.className = 'bunny'; bunny.setAttribute('aria-hidden', 'true'); bunny.textContent = '\uD83D\uDC07';
+                wrap.appendChild(bunny);
+                var i = 0, x = null, y = 0, dir = 1;
+                function spot(img) {
+                    var w = wrap.getBoundingClientRect(), r = img.getBoundingClientRect();
+                    return { x: r.left - w.left + r.width / 2 - 24, y: r.top - w.top - 22 };
+                }
+                function place(p) { bunny.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) scaleX(' + dir + ')'; }
+                function hop() {
+                    i = (i + 1) % imgs.length;
+                    var img = imgs[i];
+                    track.scrollTo({ left: img.offsetLeft - track.offsetLeft - (track.clientWidth - img.clientWidth) / 2, behavior: 'smooth' });
+                    setTimeout(function () {
+                        var to = spot(img), from = { x: x, y: y };
+                        dir = to.x >= from.x ? -1 : 1;
+                        var mid = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - 70 };
+                        var f = 'translate(' + from.x + 'px,' + from.y + 'px) scaleX(' + dir + ')';
+                        var m = 'translate(' + mid.x + 'px,' + mid.y + 'px) scaleX(' + dir + ')';
+                        var t = 'translate(' + to.x + 'px,' + to.y + 'px) scaleX(' + dir + ')';
+                        bunny.animate([{ transform: f }, { transform: m, offset: .5 }, { transform: t }], { duration: 900, easing: 'ease-in-out' });
+                        x = to.x; y = to.y; place(to);
+                    }, 700);
+                }
+                function start() { var p = spot(imgs[0]); x = p.x; y = p.y; place(p); setInterval(hop, 3200); }
+                if (imgs[0].complete) start(); else imgs[0].addEventListener('load', start);
+                window.addEventListener('resize', function () { var p = spot(imgs[i]); x = p.x; y = p.y; place(p); });
+            })();
+        </script>            <h3 style="color: #6B3E26; margin: 30px 0 15px;">What I Do</h3>
 
             <div class="card-container">
 
