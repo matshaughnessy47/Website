@@ -421,3 +421,6 @@ a,button,.btn,[role=button],select,summary{cursor:url("data:image/svg+xml,<svg x
 .story-row:nth-of-type(2) { grid-template-columns: 1fr 1.7fr; }
 .story-row:nth-of-type(3) { grid-template-columns: 1.7fr 1fr; }
 @media (max-width: 768px) { .story-row:nth-of-type(2), .story-row:nth-of-type(3) { grid-template-columns: 1fr; } }
+
+.story-row:nth-of-type(2) .story-media img { width: 75%; margin: 0 auto; }
+@media (max-width: 768px) { .story-row:nth-of-type(2) .story-media img { width: 100%; } }
