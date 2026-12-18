@@ -77,14 +77,23 @@
                 var i = 0, x = null, y = 0, dir = 1;
                 function spot(img) {
                     var w = wrap.getBoundingClientRect(), r = img.getBoundingClientRect();
-                    return { x: r.left - w.left + r.width / 2 - 24, y: r.top - w.top - 22 };
+                    var tr = track.getBoundingClientRect(), cx = r.left + r.width / 2;
+                    cx = Math.min(Math.max(cx, tr.left + 30), tr.right - 30);
+                    return { x: cx - w.left - 24, y: r.top - w.top - 22 };
                 }
                 function place(p) { bunny.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) scaleX(' + dir + ')'; }
+                function settle(cb) {
+                    var last = -1, same = 0, n = 0;
+                    var iv = setInterval(function () {
+                        same = track.scrollLeft === last ? same + 1 : 0; last = track.scrollLeft; n++;
+                        if (same >= 4 || n > 60) { clearInterval(iv); cb(); }
+                    }, 50);
+                }
                 function hop() {
                     i = (i + 1) % imgs.length;
                     var img = imgs[i];
                     track.scrollTo({ left: img.offsetLeft - track.offsetLeft - (track.clientWidth - img.clientWidth) / 2, behavior: 'smooth' });
-                    setTimeout(function () {
+                    settle(function () {
                         var to = spot(img), from = { x: x, y: y };
                         dir = to.x >= from.x ? -1 : 1;
                         var mid = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - 70 };
@@ -93,9 +102,8 @@
                         var t = 'translate(' + to.x + 'px,' + to.y + 'px) scaleX(' + dir + ')';
                         bunny.animate([{ transform: f }, { transform: m, offset: .5 }, { transform: t }], { duration: 900, easing: 'ease-in-out' });
                         x = to.x; y = to.y; place(to);
-                    }, 700);
-                }
-                function start() { var p = spot(imgs[0]); x = p.x; y = p.y; place(p); setInterval(hop, 3200); }
+                    });
+                }                function start() { var p = spot(imgs[0]); x = p.x; y = p.y; place(p); setInterval(hop, 4200); }
                 if (imgs[0].complete) start(); else imgs[0].addEventListener('load', start);
                 window.addEventListener('resize', function () { var p = spot(imgs[i]); x = p.x; y = p.y; place(p); });
             })();
