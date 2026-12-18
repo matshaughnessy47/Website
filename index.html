@@ -6,18 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matt's Maps</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <style>
-        #polsonMap { width: 100%; height: min(70vh, 520px); min-height: 380px; border-radius: 6px; box-shadow: 0 4px 18px rgba(0, 0, 0, .3); background: #0e2a3a; }
-        .pm-tools { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-        .pm-tools button { background: #1b2a3a; color: #fff; border: none; border-radius: 6px; padding: 9px 14px; font: inherit; font-weight: 700; cursor: pointer; }
-        .pm-tools button:hover { background: #2f4a66; }
-        .pm-tools button.on { background: #6B3E26; }
-        #pmReadout { font-weight: 600; color: #6B3E26; }
-        .pm-measuring .leaflet-container { cursor: crosshair; }
-        .pm-label { background: #6B3E26; color: #fff; border: none; font-weight: 700; box-shadow: none; }
-        .pm-label::before { border-top-color: #6B3E26 !important; }
-    </style>
 </head>
 
 <body>
@@ -56,14 +44,8 @@
                 <p>I've always enjoyed spending time outdoors, and living in northwest Montana has given me an even greater appreciation for the landscapes around us. From the mountains and lakes to the smaller details you might not notice at first glance, there's no shortage of inspiration for the maps I create.</p>
             </div>
             <figure class="story-media">
-                <div id="polsonMap" aria-label="Aerial imagery map of Polson, Montana"></div>
-                <div class="pm-tools">
-                    <button type="button" id="pmMeasure">Measure distance</button>
-                    <button type="button" id="pmLocate">How far am I?</button>
-                    <button type="button" id="pmReset">Reset view</button>
-                    <span id="pmReadout"></span>
-                </div>
-                <figcaption>Polson, Montana &mdash; NAIP aerial imagery courtesy of USDA / USGS</figcaption>
+                <img src="mission-mountains-sunrise.webp" alt="Mission Mountains at sunrise reflected in the water near Polson, Montana">
+                <figcaption>The Mission Mountains at sunrise</figcaption>
             </figure>
         </section>
         <section class="story-row">
@@ -115,52 +97,6 @@
         <p>Contact me: <a href="mailto:matt@mattsmaps.org?subject=Matt%27s%20Maps%20inquiry" target="_top" style="color:inherit;font-weight:700">matt@mattsmaps.org</a></p>
     </footer>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script>
-        (function () {
-            var POLSON = [47.6933, -114.1632], HOME_VIEW = [47.78, -114.1], HOME_ZOOM = 10;
-            var map = L.map('polsonMap', { scrollWheelZoom: false }).setView(HOME_VIEW, HOME_ZOOM);
-            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Esri' }).addTo(map);
-            L.tileLayer.wms('https://imagery.nationalmap.gov/arcgis/services/USGSNAIPImagery/ImageServer/WMSServer', {
-                layers: 'USGSNAIPImagery:NaturalColor', format: 'image/jpeg', version: '1.1.1', maxZoom: 18,
-                attribution: 'NAIP imagery: USDA / <a href="https://www.usgs.gov">USGS</a>'
-            }).addTo(map);
-            map.on('focus', function () { map.scrollWheelZoom.enable(); });
-            map.on('blur', function () { map.scrollWheelZoom.disable(); });
-
-            var pin = L.marker(POLSON).addTo(map).bindPopup("<b>Matt's Maps</b><br>Polson, Montana<br>Where I work from.").openPopup();
-            var ro = document.getElementById('pmReadout'), btn = document.getElementById('pmMeasure'), measuring = false, line = null, dot = null;
-
-            function fmt(m) { return (m / 1609.344).toFixed(m < 16093 ? 1 : 0) + ' mi (' + (m / 1000).toFixed(m < 10000 ? 1 : 0) + ' km)'; }
-            function draw(ll) {
-                if (line) map.removeLayer(line); if (dot) map.removeLayer(dot);
-                var d = map.distance(POLSON, ll);
-                line = L.polyline([POLSON, ll], { color: '#ffd24d', weight: 3, dashArray: '8 6' }).addTo(map);
-                dot = L.circleMarker(ll, { radius: 6, color: '#fff', weight: 2, fillColor: '#6B3E26', fillOpacity: 1 }).addTo(map)
-                    .bindTooltip(fmt(d), { permanent: true, direction: 'top', className: 'pm-label' }).openTooltip();
-                ro.textContent = fmt(d) + ' from Polson, MT';
-                return d;
-            }
-            btn.addEventListener('click', function () {
-                measuring = !measuring;
-                btn.classList.toggle('on', measuring);
-                btn.textContent = measuring ? 'Click the map\u2026' : 'Measure distance';
-                map.getContainer().parentNode.classList.toggle('pm-measuring', measuring);
-            });
-            map.on('click', function (e) { if (measuring) draw(e.latlng); });
-            document.getElementById('pmLocate').addEventListener('click', function () {
-                if (!navigator.geolocation) { ro.textContent = 'Location is not available in this browser.'; return; }
-                ro.textContent = 'Finding you\u2026';
-                navigator.geolocation.getCurrentPosition(function (pos) {
-                    var ll = L.latLng(pos.coords.latitude, pos.coords.longitude);
-                    draw(ll); map.fitBounds(L.latLngBounds([POLSON, ll]).pad(0.3));
-                }, function () { ro.textContent = 'Could not get your location.'; }, { timeout: 10000 });
-            });
-            document.getElementById('pmReset').addEventListener('click', function () {
-                if (line) map.removeLayer(line); if (dot) map.removeLayer(dot); line = dot = null; ro.textContent = '';
-                map.setView(HOME_VIEW, HOME_ZOOM); pin.openPopup();
-            });
-        })();
-    </script></body>
+    </body>
 
 </html>
