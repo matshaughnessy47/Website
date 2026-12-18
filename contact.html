@@ -46,6 +46,14 @@
         .mb-status { margin-top: 12px; padding: 10px; border-radius: 6px; display: none; font-weight: 600; }
         .mb-status.ok { display: block; background: #dff0d8; color: #2d5a1e; }
         .mb-status.err { display: block; background: #f8d7da; color: #7a1c26; }
+        .mb-custom { margin-top: 10px; padding: 10px; background: #fffaf0; border: 1px solid #b9a27a; border-radius: 6px; }
+        .mb-custom[hidden] { display: none; }
+        .mb-custom input[type=range] { width: 100%; }
+        .mb-custom .crow { display: grid; grid-template-columns: 34px 1fr 42px; gap: 6px; align-items: center; font-size: .85rem; font-weight: 600; }
+        .mb-custom .hexrow { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+        .mb-custom .hexrow input[type=color] { width: 44px; height: 36px; padding: 0; border: 1px solid #b9a27a; background: none; }
+        #mbTint { position: absolute; inset: 0; z-index: 450; pointer-events: none; mix-blend-mode: color; display: none; }
+        #mbMap.pal-custom .leaflet-tile-pane { filter: grayscale(1); }
         .mb-hp { position: absolute; left: -9999px; }
         @media (max-width: 900px) { .mb-grid { grid-template-columns: 1fr; } .mb-title { font-size: 1.3rem; } }
     </style>
@@ -89,6 +97,14 @@
                 <h3>3. Color palette</h3>
                 <div class="mb-swatches" id="mbPalettes"></div>
 
+                <div class="mb-custom" id="mbCustom" hidden>
+                    <div class="hexrow"><input type="color" id="mbPick" value="#a0703c" aria-label="Pick color"><input type="text" id="mbHex" value="#a0703c" maxlength="7" aria-label="Hex code" style="max-width:110px"></div>
+                    <div class="crow"><span>R</span><input type="range" id="mbR" min="0" max="255"><output id="mbRo"></output></div>
+                    <div class="crow"><span>G</span><input type="range" id="mbG" min="0" max="255"><output id="mbGv"></output></div>
+                    <div class="crow"><span>B</span><input type="range" id="mbB" min="0" max="255"><output id="mbBo"></output></div>
+                    <div class="crow" title="How strongly the color is applied"><span>Mix</span><input type="range" id="mbMix" min="10" max="100" value="80"><output id="mbMixo"></output></div>
+                </div>
+
                 <h3>4. Extent &amp; print size</h3>
                 <p class="mb-note">Pan and zoom the preview. Whatever is inside the frame is the area I will map.</p>
                 <label for="mbSize">Print size</label>
@@ -120,7 +136,7 @@
             <div class="mb-stage">
                 <div class="mb-frame">
                     <div class="mb-title" id="mbTitle"></div>
-                    <div id="mbMap"></div>
+                    <div style="position:relative"><div id="mbMap"></div><div id="mbTint"></div></div>
                     <div class="mb-meta" id="mbMeta"></div>
                 </div>
             </div>
@@ -149,9 +165,9 @@
             };
             var PALETTES = [
                 ['natural', 'Natural', '#4f7f4a'], ['vintage', 'Vintage', '#a0703c'], ['ocean', 'Ocean', '#2c6fa5'],
-                ['forest', 'Forest', '#2f6b3f'], ['sunset', 'Sunset', '#c4572a'], ['mono', 'Black & white', '#333333']
+                ['forest', 'Forest', '#2f6b3f'], ['sunset', 'Sunset', '#c4572a'], ['mono', 'Black & white', '#333333'], ['custom', 'Custom', 'linear-gradient(90deg,#c0392b,#e1b12c,#27ae60,#2980b9,#8e44ad)']
             ];
-            var PAL_LABEL = { natural: 'Natural colors', vintage: 'Vintage sepia', ocean: 'Ocean blues', forest: 'Forest greens', sunset: 'Sunset oranges', mono: 'Black & white' };
+            var PAL_LABEL = { natural: 'Natural colors', vintage: 'Vintage sepia', ocean: 'Ocean blues', forest: 'Forest greens', sunset: 'Sunset oranges', mono: 'Black & white', custom: 'Custom color' };
 
             var map = window.mbMap = L.map('mbMap', { zoomSnap: 0.5 }).setView([45.0, -110.5], 6);
             var layer = null;
@@ -177,9 +193,43 @@
                 var el = document.getElementById('mbMap');
                 el.className = el.className.replace(/\bpal-\S+/g, '').trim();
                 if (palette !== 'natural') el.classList.add('pal-' + palette);
+                document.getElementById('mbCustom').hidden = palette !== 'custom';
+                applyTint();
                 meta();
             });
 
+            var hexIn = document.getElementById('mbHex'), pick = document.getElementById('mbPick'),
+                sl = { r: document.getElementById('mbR'), g: document.getElementById('mbG'), b: document.getElementById('mbB') },
+                mix = document.getElementById('mbMix'), tint = document.getElementById('mbTint');
+            function toHex(r, g, b) { return '#' + [r, g, b].map(function (v) { return ('0' + (+v).toString(16)).slice(-2); }).join(''); }
+            function applyTint() {
+                var hex = toHex(sl.r.value, sl.g.value, sl.b.value);
+                tint.style.display = palette === 'custom' ? 'block' : 'none';
+                tint.style.background = hex;
+                tint.style.opacity = mix.value / 100;
+                document.getElementById('mbRo').textContent = sl.r.value;
+                document.getElementById('mbGv').textContent = sl.g.value;
+                document.getElementById('mbBo').textContent = sl.b.value;
+                document.getElementById('mbMixo').textContent = mix.value + '%';
+                meta();
+            }
+            function setRGB(hex) {
+                var m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+                if (!m) return false;
+                var n = parseInt(m[1], 16);
+                sl.r.value = n >> 16; sl.g.value = (n >> 8) & 255; sl.b.value = n & 255;
+                pick.value = '#' + m[1].toLowerCase();
+                return true;
+            }
+            function fromSliders() { var h = toHex(sl.r.value, sl.g.value, sl.b.value); hexIn.value = h; pick.value = h; applyTint(); }
+            ['r', 'g', 'b'].forEach(function (k) { sl[k].addEventListener('input', fromSliders); });
+            mix.addEventListener('input', applyTint);
+            hexIn.addEventListener('input', function () {
+                var v = hexIn.value; if (v && v[0] !== '#') v = '#' + v;
+                if (setRGB(v)) applyTint();
+            });
+            pick.addEventListener('input', function () { hexIn.value = pick.value; setRGB(pick.value); applyTint(); });
+            setRGB('#a0703c');
             var titleIn = document.getElementById('mbTitleIn'), titleEl = document.getElementById('mbTitle');
             titleIn.addEventListener('input', function () { titleEl.textContent = titleIn.value; });
             var sizeSel = document.getElementById('mbSize');
@@ -222,7 +272,7 @@
                     'Title: ' + (titleIn.value || '(none)'),
                     'Place searched: ' + (placeName || searchIn.value || '(none)'),
                     'Style: ' + styleSel.value,
-                    'Palette: ' + PAL_LABEL[palette],
+                    'Palette: ' + PAL_LABEL[palette] + (palette === 'custom' ? ' ' + toHex(sl.r.value, sl.g.value, sl.b.value) + ' (mix ' + mix.value + '%)' : ''),
                     'Print size: ' + sizeSel.value,
                     'Center: ' + c.lat.toFixed(5) + ', ' + c.lng.toFixed(5) + ' (zoom ' + map.getZoom() + ')',
                     'Extent N/S/E/W: ' + [b.n, b.s, b.e, b.w].map(function (v) { return v.toFixed(5); }).join(' / '),
