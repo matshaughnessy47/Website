@@ -78,7 +78,7 @@
                 const html = await decrypt(await res.json(), pw);
                 const v = document.getElementById('viewer');
                 if (html.startsWith('url:')) { v.removeAttribute('srcdoc'); v.src = html.slice(4).trim(); } else { v.srcdoc = html; }
-                document.body.classList.add('unlocked');
+                document.body.classList.add('unlocked'); window.scrollTo(0, 0);
                 const fit = () => document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px');
                 fit(); window.addEventListener('resize', fit);
                 document.getElementById('pw').value = '';
