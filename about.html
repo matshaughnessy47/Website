@@ -80,44 +80,55 @@
         </script>
             <h3 style="color: #6B3E26; margin: 30px 0 15px;">What I Do</h3>
 
-            <div class="card-container">
-
-                <div class="card">
+            <div class="wid">
+<button class="car-btn" aria-label="Previous" onclick="widMove(-1)">&#10094;</button>
+<div class="wid-track" id="widTrack">
+<div class="card">
                     <h3>Artistic Maps</h3>
                     <p>
                         Hand-crafted, painterly maps that turn a place into something worth hanging on the wall.
                     </p>
                 </div>
-
-                <div class="card">
+<div class="card">
                     <h3>Mapping &amp; Spatial Modeling</h3>
                     <p>
                         Suitability models, spatial analysis, and cartography grounded in real data and sound methods.
                     </p>
                 </div>
-
-                <div class="card">
+<div class="card">
                     <h3>Dashboards &amp; StoryMaps</h3>
                     <p>
                         Interactive dashboards and story maps that make complex results easy to explore and share.
                     </p>
                 </div>
-
-                <div class="card">
+<div class="card">
                     <h3>Decision-Making Tools</h3>
                     <p>
                         Accurate, reproducible tools that help managers and communities choose with confidence.
                     </p>
                 </div>
-
-                <div class="card">
+<div class="card">
                     <h3>Esri Suite</h3>
                     <p>
                         ArcGIS Pro, StoryMaps, Experience Builder, Dashboards, and Instant Apps for analysis,
                         storytelling, and polished web applications.
                     </p>
                 </div>
-            </div>
+</div>
+<button class="car-btn" aria-label="Next" onclick="widMove(1)">&#10095;</button>
+</div>
+<div class="wid-dots" id="widDots"></div>
+<script>
+(function(){var tr=document.getElementById("widTrack"),cs=[].slice.call(tr.children),dots=document.getElementById("widDots"),cur=0,paused=false;
+cs.forEach(function(c,i){var b=document.createElement("button");b.setAttribute("aria-label","Go to "+(i+1));b.onclick=function(){go(i);paused=true};dots.appendChild(b)});
+function go(i){var c=cs[(i+cs.length)%cs.length];tr.scrollTo({left:c.offsetLeft-(tr.clientWidth-c.offsetWidth)/2,behavior:"smooth"})}
+function upd(){var mid=tr.scrollLeft+tr.clientWidth/2,best=0,bd=1e9;cs.forEach(function(c,i){var d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});cur=best;cs.forEach(function(c,i){c.classList.toggle("active",i===best)});[].forEach.call(dots.children,function(d,i){d.classList.toggle("on",i===best)})}
+tr.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);
+window.widMove=function(d){paused=true;go(cur+d)};
+tr.addEventListener("mouseenter",function(){paused=true});tr.addEventListener("touchstart",function(){paused=true},{passive:true});
+setTimeout(function(){go(0);upd()},50);
+setInterval(function(){if(!paused&&!document.hidden)go(cur+1)},4500);})();
+</script>
 
             <h3 style="color: #6B3E26; margin: 30px 0 15px;">Tools of the Trade</h3>
 
