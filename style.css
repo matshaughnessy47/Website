@@ -466,3 +466,5 @@ main.story { overflow-x: clip; }
 @media (max-width: 1000px) { footer::before { background-size: auto 100% !important; background-position: center bottom !important; } }
 @media (max-width: 640px) { footer { margin-top: 110px; } footer::before { height: 110px !important; } }
 @media (max-width: 640px) { .nav-links { flex-wrap: wrap !important; justify-content: center !important; overflow: visible !important; gap: 4px 16px !important; } .nav-links a { padding: 5px 0 !important; font-size: 0.92rem !important; } .ticker-track span { font-size: .9rem; padding: 0 20px; } }
+/* ---------- PAGE CONTOUR BACKDROP ---------- */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.09; background: url("contours.svg") center / cover no-repeat; }
